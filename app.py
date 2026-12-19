@@ -31,6 +31,11 @@ def index():
     return jsonify({"ok": True, "service": "richfrognft-license"})
 
 
+@app.route("/debug/routes")
+def debug_routes():
+    return jsonify(sorted(str(rule) for rule in app.url_map.iter_rules()))
+
+
 @app.route("/api/checkin", methods=["POST"])
 def checkin():
     data = request.get_json(force=True, silent=True) or {}
